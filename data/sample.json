@@ -1,0 +1,442 @@
+{
+ "version": 1,
+ "apps": [
+  {
+   "id": "app1",
+   "name": "Northbank Mobile",
+   "category": "Mobile banking",
+   "package": "com.northbank.mobile",
+   "version": "5.2.1",
+   "added": "2026-01-10T09:00:00.000Z",
+   "runs": {
+    "tool": "2026-10-01T10:00:00.000Z",
+    "manual": "2026-11-01T14:00:00.000Z"
+   },
+   "findings": [
+    {
+     "id": "c6819d1f0acb",
+     "title": "Session token stored in SharedPreferences",
+     "severity": "High",
+     "control": "MASVS-STORAGE-1",
+     "masvs": "MASVS-STORAGE",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Keep tokens, PINs and keys out of plain SharedPreferences, SQLite and external storage. Use EncryptedSharedPreferences or encrypt the data with a key held in the Android Keystore.",
+     "evidence": "auth_token written to prefs.xml in plain text."
+    },
+    {
+     "id": "61d66ed978a5",
+     "title": "AES in ECB mode",
+     "severity": "Medium",
+     "control": "MASVS-CRYPTO-1",
+     "masvs": "MASVS-CRYPTO",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Use AES-GCM and SHA-256 or stronger from the platform providers. Remove MD5, SHA-1, DES, RC4 and ECB mode, and use SecureRandom for anything security related.",
+     "evidence": "Cipher.getInstance(\"AES/ECB/PKCS5Padding\") in CryptoUtil."
+    },
+    {
+     "id": "42006269b619",
+     "title": "Debug logging left enabled",
+     "severity": "Low",
+     "control": "MASVS-CODE-4",
+     "masvs": "MASVS-CODE",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Validate input from users, intents, deep links and the network, and use parameterised SQL queries instead of building them from strings.",
+     "evidence": "Log.d calls print request bodies."
+    },
+    {
+     "id": "9ba0638ea1b3",
+     "title": "Biometric unlock not bound to a keystore key",
+     "severity": "High",
+     "control": "MASVS-AUTH-2",
+     "masvs": "MASVS-AUTH",
+     "source": "Manual",
+     "origin": "manual",
+     "fix": "Bind biometric login to a Keystore key through BiometricPrompt with a CryptoObject instead of trusting a simple success callback.",
+     "evidence": "BiometricPrompt result used as a boolean only."
+    }
+   ],
+   "checks": {
+    "MASVS-NETWORK-1": {
+     "status": "pass",
+     "note": ""
+    },
+    "MASVS-NETWORK-2": {
+     "status": "pass",
+     "note": "Pinning verified with a proxy."
+    },
+    "MASVS-CRYPTO-1": {
+     "status": "fail",
+     "note": ""
+    },
+    "MASVS-PLATFORM-3": {
+     "status": "pass",
+     "note": ""
+    }
+   }
+  },
+  {
+   "id": "app2",
+   "name": "Harbor Credit Union",
+   "category": "Mobile banking",
+   "package": "org.harborcu.app",
+   "version": "3.8.0",
+   "added": "2026-02-11T09:00:00.000Z",
+   "runs": {
+    "tool": "2026-10-02T10:00:00.000Z",
+    "manual": "2026-11-02T14:00:00.000Z"
+   },
+   "findings": [
+    {
+     "id": "d1cae9b65be3",
+     "title": "Cleartext traffic allowed",
+     "severity": "High",
+     "control": "MASVS-NETWORK-1",
+     "masvs": "MASVS-NETWORK",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Use TLS 1.2 or later for all traffic, block cleartext with a network security config, and never accept all certificates or skip hostname checks.",
+     "evidence": "android:usesCleartextTraffic=\"true\" in the manifest."
+    },
+    {
+     "id": "6ca059e49a45",
+     "title": "Exported activity without permission",
+     "severity": "Medium",
+     "control": "MASVS-PLATFORM-1",
+     "masvs": "MASVS-PLATFORM",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Set android:exported=\"false\" on components that do not need to be public, protect the rest with signature permissions, and validate every incoming intent.",
+     "evidence": "TransferActivity is exported."
+    },
+    {
+     "id": "3dae39119bc7",
+     "title": "No root detection",
+     "severity": "Low",
+     "control": "MASVS-RESILIENCE-1",
+     "masvs": "MASVS-RESILIENCE",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Detect rooted and emulated devices (for example with the Play Integrity API) and limit high-risk features such as payments on them.",
+     "evidence": "No checks for su or Magisk found."
+    }
+   ],
+   "checks": {
+    "MASVS-NETWORK-1": {
+     "status": "fail",
+     "note": "Confirmed in traffic capture."
+    },
+    "MASVS-PLATFORM-1": {
+     "status": "pass",
+     "note": "Activity checks the caller; MobSF flag is a false positive."
+    }
+   }
+  },
+  {
+   "id": "app3",
+   "name": "Summit Bank",
+   "category": "Mobile banking",
+   "package": "com.summitbank.android",
+   "version": "12.0.4",
+   "added": "2026-03-12T09:00:00.000Z",
+   "runs": {
+    "tool": "2026-10-03T10:00:00.000Z"
+   },
+   "findings": [
+    {
+     "id": "648a38b6a712",
+     "title": "Outdated OkHttp version",
+     "severity": "Medium",
+     "control": "MASVS-CODE-3",
+     "masvs": "MASVS-CODE",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Keep an inventory of third-party libraries and SDKs, update any with known vulnerabilities, and remove the ones that are not used.",
+     "evidence": "okhttp 3.12.0 with known CVEs."
+    },
+    {
+     "id": "9f69adffc445",
+     "title": "Backup allowed",
+     "severity": "Low",
+     "control": "MASVS-STORAGE-2",
+     "masvs": "MASVS-STORAGE",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Turn off android:allowBackup or exclude sensitive files from backups, remove sensitive data from release logs, and keep it out of notifications and the clipboard.",
+     "evidence": "android:allowBackup=\"true\"."
+    }
+   ],
+   "checks": {}
+  },
+  {
+   "id": "app4",
+   "name": "PocketPay",
+   "category": "Digital wallet",
+   "package": "io.pocketpay.wallet",
+   "version": "2.4.0",
+   "added": "2026-04-13T09:00:00.000Z",
+   "runs": {
+    "tool": "2026-10-04T10:00:00.000Z",
+    "manual": "2026-11-04T14:00:00.000Z"
+   },
+   "findings": [
+    {
+     "id": "62439e225070",
+     "title": "Hard-coded encryption key",
+     "severity": "High",
+     "control": "MASVS-CRYPTO-2",
+     "masvs": "MASVS-CRYPTO",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Generate keys inside the Android Keystore (hardware backed where possible), never hard-code keys or API secrets in the APK, and rotate server-side secrets that were exposed.",
+     "evidence": "Static key string in KeyProvider.java."
+    },
+    {
+     "id": "0eb218fbd9f6",
+     "title": "Card data cached in SQLite",
+     "severity": "Medium",
+     "control": "MASVS-STORAGE-1",
+     "masvs": "MASVS-STORAGE",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Keep tokens, PINs and keys out of plain SharedPreferences, SQLite and external storage. Use EncryptedSharedPreferences or encrypt the data with a key held in the Android Keystore.",
+     "evidence": "cards.db holds the last four digits and expiry."
+    },
+    {
+     "id": "21a93e426ca8",
+     "title": "Refresh token never expires",
+     "severity": "High",
+     "control": "MASVS-AUTH-1",
+     "masvs": "MASVS-AUTH",
+     "source": "Manual",
+     "origin": "manual",
+     "fix": "Authenticate and authorise every request on the server, use short-lived tokens, and end sessions on logout and after a period of inactivity.",
+     "evidence": "Token accepted 90 days after issue."
+    },
+    {
+     "id": "240454381cf9",
+     "title": "Contacts read without clear purpose",
+     "severity": "Low",
+     "control": "MASVS-PRIVACY-1",
+     "masvs": "MASVS-PRIVACY",
+     "source": "Manual",
+     "origin": "manual",
+     "fix": "Request only the permissions the app really needs, at the moment it needs them, and remove unused dangerous permissions.",
+     "evidence": "READ_CONTACTS requested at first launch."
+    }
+   ],
+   "checks": {
+    "MASVS-CRYPTO-2": {
+     "status": "fail",
+     "note": ""
+    },
+    "MASVS-NETWORK-2": {
+     "status": "fail",
+     "note": "No certificate pinning."
+    },
+    "MASVS-AUTH-3": {
+     "status": "pass",
+     "note": ""
+    }
+   }
+  },
+  {
+   "id": "app5",
+   "name": "Orbit Wallet",
+   "category": "Digital wallet",
+   "package": "com.orbitwallet",
+   "version": "1.9.3",
+   "added": "2026-05-14T09:00:00.000Z",
+   "runs": {
+    "tool": "2026-10-05T10:00:00.000Z",
+    "manual": "2026-11-05T14:00:00.000Z"
+   },
+   "findings": [
+    {
+     "id": "3cb3e17f9398",
+     "title": "WebView with JavaScript interface",
+     "severity": "Medium",
+     "control": "MASVS-PLATFORM-2",
+     "masvs": "MASVS-PLATFORM",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Disable JavaScript, file access and addJavascriptInterface in WebViews unless they are needed, and load only trusted HTTPS content.",
+     "evidence": "addJavascriptInterface on the help screen."
+    },
+    {
+     "id": "2d9501eb58d4",
+     "title": "No tamper detection",
+     "severity": "Info",
+     "control": "MASVS-RESILIENCE-2",
+     "masvs": "MASVS-RESILIENCE",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Sign releases with APK Signature Scheme v2 or later, check the app's integrity at runtime and on the server, and react when it has been modified.",
+     "evidence": "Signature is not checked at runtime."
+    }
+   ],
+   "checks": {
+    "MASVS-PLATFORM-2": {
+     "status": "fail",
+     "note": "Interface reachable from remote pages."
+    },
+    "MASVS-STORAGE-1": {
+     "status": "pass",
+     "note": ""
+    },
+    "MASVS-CRYPTO-1": {
+     "status": "pass",
+     "note": ""
+    }
+   }
+  },
+  {
+   "id": "app6",
+   "name": "Kite Pay",
+   "category": "Digital wallet",
+   "package": "app.kitepay",
+   "version": "",
+   "added": "2026-06-15T09:00:00.000Z",
+   "runs": {},
+   "findings": [],
+   "checks": {}
+  },
+  {
+   "id": "app7",
+   "name": "ScanGo",
+   "category": "QR payments",
+   "package": "com.scango.qr",
+   "version": "4.1.0",
+   "added": "2026-07-16T09:00:00.000Z",
+   "runs": {
+    "tool": "2026-10-07T10:00:00.000Z",
+    "manual": "2026-11-07T14:00:00.000Z"
+   },
+   "findings": [
+    {
+     "id": "f5d13fe4d7c4",
+     "title": "QR payload passed to an intent unchecked",
+     "severity": "High",
+     "control": "MASVS-CODE-4",
+     "masvs": "MASVS-CODE",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Validate input from users, intents, deep links and the network, and use parameterised SQL queries instead of building them from strings.",
+     "evidence": "Deep link from scanned code opens arbitrary URLs."
+    },
+    {
+     "id": "1801a8c3da44",
+     "title": "Weak TLS configuration",
+     "severity": "Medium",
+     "control": "MASVS-NETWORK-1",
+     "masvs": "MASVS-NETWORK",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Use TLS 1.2 or later for all traffic, block cleartext with a network security config, and never accept all certificates or skip hostname checks.",
+     "evidence": "TrustManager accepts all certificates in debug flavour."
+    },
+    {
+     "id": "3cea6eb6f81c",
+     "title": "Payee name not shown before confirming",
+     "severity": "Medium",
+     "control": "MASVS-CODE-4",
+     "masvs": "MASVS-CODE",
+     "source": "Manual",
+     "origin": "manual",
+     "fix": "Validate input from users, intents, deep links and the network, and use parameterised SQL queries instead of building them from strings.",
+     "evidence": "Amount screen shows only the merchant ID."
+    }
+   ],
+   "checks": {
+    "MASVS-CODE-4": {
+     "status": "fail",
+     "note": ""
+    },
+    "MASVS-AUTH-2": {
+     "status": "pass",
+     "note": ""
+    }
+   }
+  },
+  {
+   "id": "app8",
+   "name": "QuickQR Merchant",
+   "category": "QR payments",
+   "package": "com.quickqr.merchant",
+   "version": "2.0.7",
+   "added": "2026-08-17T09:00:00.000Z",
+   "runs": {
+    "tool": "2026-10-08T10:00:00.000Z"
+   },
+   "findings": [
+    {
+     "id": "53c6de6c923f",
+     "title": "Receipts written to external storage",
+     "severity": "Medium",
+     "control": "MASVS-STORAGE-2",
+     "masvs": "MASVS-STORAGE",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Turn off android:allowBackup or exclude sensitive files from backups, remove sensitive data from release logs, and keep it out of notifications and the clipboard.",
+     "evidence": "PDFs saved to /sdcard/Download."
+    },
+    {
+     "id": "41b00649c3ef",
+     "title": "Code not obfuscated",
+     "severity": "Low",
+     "control": "MASVS-RESILIENCE-3",
+     "masvs": "MASVS-RESILIENCE",
+     "source": "MobSF",
+     "origin": "tool",
+     "fix": "Turn on R8/ProGuard obfuscation and shrinking for release builds, and keep secrets and sensitive logic on the server.",
+     "evidence": "minifyEnabled false in release."
+    }
+   ],
+   "checks": {}
+  },
+  {
+   "id": "app9",
+   "name": "TapLink",
+   "category": "QR payments",
+   "package": "net.taplink.pay",
+   "version": "6.3.2",
+   "added": "2026-09-18T09:00:00.000Z",
+   "runs": {
+    "manual": "2026-11-09T14:00:00.000Z"
+   },
+   "findings": [
+    {
+     "id": "65e4d71ac475",
+     "title": "No step-up auth for large payments",
+     "severity": "Medium",
+     "control": "MASVS-AUTH-3",
+     "masvs": "MASVS-AUTH",
+     "source": "Manual",
+     "origin": "manual",
+     "fix": "Require step-up authentication (PIN, biometrics or OTP) for transfers, new payees and other sensitive actions, and verify it on the server.",
+     "evidence": "Payments over the limit need only the app PIN."
+    }
+   ],
+   "checks": {
+    "MASVS-AUTH-3": {
+     "status": "fail",
+     "note": ""
+    },
+    "MASVS-NETWORK-1": {
+     "status": "pass",
+     "note": ""
+    },
+    "MASVS-NETWORK-2": {
+     "status": "pass",
+     "note": ""
+    },
+    "MASVS-STORAGE-1": {
+     "status": "pass",
+     "note": ""
+    }
+   }
+  }
+ ]
+}

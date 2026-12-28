@@ -1,0 +1,16 @@
+{
+  "name": "masvs-dashboard",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:next": "next dev -H 127.0.0.1",
+    "dev:py": "python tool/dev.py",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1"
+  },
+  "dependencies": {
+    "next": "^15.5.9",
+    "react": "^19.1.4",
+    "react-dom": "^19.1.4"
+  }
+}

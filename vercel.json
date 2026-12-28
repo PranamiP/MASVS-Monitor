@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/*.py": {
+      "includeFiles": "{api/_masvs/**,data/sample.json}",
+      "maxDuration": 60
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "standard": "OWASP MASVS",
+  "version": "2.1.0",
+  "groups": [
+    { "key": "STORAGE", "name": "Storage", "desc": "Data at rest" },
+    { "key": "CRYPTO", "name": "Crypto", "desc": "Cryptography" },
+    { "key": "AUTH", "name": "Auth", "desc": "Authentication & sessions" },
+    { "key": "NETWORK", "name": "Network", "desc": "Secure communication" },
+    { "key": "PLATFORM", "name": "Platform", "desc": "OS & IPC interaction" },
+    { "key": "CODE", "name": "Code", "desc": "Code quality & dependencies" },
+    { "key": "RESILIENCE", "name": "Resilience", "desc": "Anti-tampering & reversing" },
+    { "key": "PRIVACY", "name": "Privacy", "desc": "User data & tracking" }
+  ],
+  "controls": [
+    { "id": "MASVS-STORAGE-1", "group": "STORAGE", "tool": true, "text": "The app securely stores sensitive data.", "fix": "Keep tokens, PINs and keys out of plain SharedPreferences, SQLite and external storage. Use EncryptedSharedPreferences or encrypt the data with a key held in the Android Keystore." },
+    { "id": "MASVS-STORAGE-2", "group": "STORAGE", "tool": true, "text": "The app prevents leakage of sensitive data.", "fix": "Turn off android:allowBackup or exclude sensitive files from backups, remove sensitive data from release logs, and keep it out of notifications and the clipboard." },
+    { "id": "MASVS-CRYPTO-1", "group": "CRYPTO", "tool": true, "text": "The app employs current strong cryptography and uses it according to industry best practices.", "fix": "Use AES-GCM and SHA-256 or stronger from the platform providers. Remove MD5, SHA-1, DES, RC4 and ECB mode, and use SecureRandom for anything security related." },
+    { "id": "MASVS-CRYPTO-2", "group": "CRYPTO", "tool": true, "text": "The app performs key management according to industry best practices.", "fix": "Generate keys inside the Android Keystore (hardware backed where possible), never hard-code keys or API secrets in the APK, and rotate server-side secrets that were exposed." },
+    { "id": "MASVS-AUTH-1", "group": "AUTH", "tool": false, "text": "The app uses secure authentication and authorization protocols and follows the relevant best practices.", "fix": "Authenticate and authorise every request on the server, use short-lived tokens, and end sessions on logout and after a period of inactivity." },
+    { "id": "MASVS-AUTH-2", "group": "AUTH", "tool": false, "text": "The app performs local authentication securely according to the platform best practices.", "fix": "Bind biometric login to a Keystore key through BiometricPrompt with a CryptoObject instead of trusting a simple success callback." },
+    { "id": "MASVS-AUTH-3", "group": "AUTH", "tool": false, "text": "The app secures sensitive operations with additional authentication.", "fix": "Require step-up authentication (PIN, biometrics or OTP) for transfers, new payees and other sensitive actions, and verify it on the server." },
+    { "id": "MASVS-NETWORK-1", "group": "NETWORK", "tool": true, "text": "The app secures all network traffic according to the current best practices.", "fix": "Use TLS 1.2 or later for all traffic, block cleartext with a network security config, and never accept all certificates or skip hostname checks." },
+    { "id": "MASVS-NETWORK-2", "group": "NETWORK", "tool": true, "text": "The app performs identity pinning for all remote endpoints under the developer's control.", "fix": "Pin the public key of your own API endpoints in the network security config or with OkHttp CertificatePinner, and ship a backup pin." },
+    { "id": "MASVS-PLATFORM-1", "group": "PLATFORM", "tool": true, "text": "The app uses IPC mechanisms securely.", "fix": "Set android:exported=\"false\" on components that do not need to be public, protect the rest with signature permissions, and validate every incoming intent." },
+    { "id": "MASVS-PLATFORM-2", "group": "PLATFORM", "tool": true, "text": "The app uses WebViews securely.", "fix": "Disable JavaScript, file access and addJavascriptInterface in WebViews unless they are needed, and load only trusted HTTPS content." },
+    { "id": "MASVS-PLATFORM-3", "group": "PLATFORM", "tool": true, "text": "The app uses the user interface securely.", "fix": "Set FLAG_SECURE on screens that show balances or card data, mask sensitive input, and protect against overlay (tapjacking) attacks." },
+    { "id": "MASVS-CODE-1", "group": "CODE", "tool": true, "text": "The app requires an up-to-date platform version.", "fix": "Raise minSdkVersion to an Android version that still receives security updates." },
+    { "id": "MASVS-CODE-2", "group": "CODE", "tool": false, "text": "The app has a mechanism for enforcing app updates.", "fix": "Check the app version at start-up and force an update (for example with Play In-App Updates) when a security fix is released." },
+    { "id": "MASVS-CODE-3", "group": "CODE", "tool": false, "text": "The app only uses software components without known vulnerabilities.", "fix": "Keep an inventory of third-party libraries and SDKs, update any with known vulnerabilities, and remove the ones that are not used." },
+    { "id": "MASVS-CODE-4", "group": "CODE", "tool": true, "text": "The app validates and sanitizes all untrusted inputs.", "fix": "Validate input from users, intents, deep links and the network, and use parameterised SQL queries instead of building them from strings." },
+    { "id": "MASVS-RESILIENCE-1", "group": "RESILIENCE", "tool": true, "text": "The app validates the integrity of the platform.", "fix": "Detect rooted and emulated devices (for example with the Play Integrity API) and limit high-risk features such as payments on them." },
+    { "id": "MASVS-RESILIENCE-2", "group": "RESILIENCE", "tool": true, "text": "The app implements anti-tampering mechanisms.", "fix": "Sign releases with APK Signature Scheme v2 or later, check the app's integrity at runtime and on the server, and react when it has been modified." },
+    { "id": "MASVS-RESILIENCE-3", "group": "RESILIENCE", "tool": false, "text": "The app implements anti-static analysis mechanisms.", "fix": "Turn on R8/ProGuard obfuscation and shrinking for release builds, and keep secrets and sensitive logic on the server." },
+    { "id": "MASVS-RESILIENCE-4", "group": "RESILIENCE", "tool": true, "text": "The app implements anti-dynamic analysis techniques.", "fix": "Set android:debuggable=\"false\" in release builds and detect debuggers and instrumentation tools such as Frida." },
+    { "id": "MASVS-PRIVACY-1", "group": "PRIVACY", "tool": true, "text": "The app minimizes access to sensitive data and resources.", "fix": "Request only the permissions the app really needs, at the moment it needs them, and remove unused dangerous permissions." },
+    { "id": "MASVS-PRIVACY-2", "group": "PRIVACY", "tool": true, "text": "The app prevents identification of the user.", "fix": "Avoid hardware identifiers, limit third-party trackers, and use resettable app-scoped identifiers." },
+    { "id": "MASVS-PRIVACY-3", "group": "PRIVACY", "tool": false, "text": "The app is transparent about data collection and usage.", "fix": "Explain in the app and in the privacy policy what data is collected, why, and who it is shared with." },
+    { "id": "MASVS-PRIVACY-4", "group": "PRIVACY", "tool": false, "text": "The app offers user control over their data.", "fix": "Let users see, export and delete their data, and change their consent choices inside the app." }
+  ]
+}

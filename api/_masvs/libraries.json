@@ -1,0 +1,19 @@
+{
+  "note": "Package paths of common third-party libraries. JADX source files under these are not scanned, so findings point at the app's own code. Python (artifacts.py) and the upload page both read this list.",
+  "prefixes": [
+    "android/", "androidx/", "com/android/", "com/google/", "kotlin/", "kotlinx/", "java/", "javax/", "j$/",
+    "okhttp3/", "okio/", "retrofit2/", "com/squareup/", "io/reactivex/", "rx/", "org/jetbrains/", "org/intellij/",
+    "com/facebook/", "com/bumptech/", "org/apache/", "dagger/", "hilt_aggregated_deps/", "com/fasterxml/",
+    "io/flutter/", "com/airbnb/", "org/json/", "org/xmlpull/", "org/bouncycastle/", "org/slf4j/", "io/sentry/",
+    "com/crashlytics/", "io/fabric/", "com/firebase/", "com/microsoft/", "com/amazonaws/", "io/grpc/",
+    "org/reactivestreams/", "com/jakewharton/", "timber/", "butterknife/", "com/github/", "com/adjust/",
+    "com/appsflyer/", "com/onesignal/", "com/huawei/", "io/branch/", "com/journeyapps/", "net/sqlcipher/",
+    "org/greenrobot/", "com/mixpanel/", "com/segment/", "com/braintreepayments/", "com/stripe/",
+    "com/paypal/", "com/razorpay/", "io/realm/", "org/joda/", "org/threeten/", "com/lottie/",
+    "com/yalantis/", "de/hdodenhof/", "me/relex/", "com/scottyab/", "com/swmansion/", "com/th3rdwave/",
+    "com/reactnativecommunity/", "com/horcrux/", "expo/", "versioned/", "org/chromium/", "org/webrtc/",
+    "com/getkeepsafe/", "com/zendesk/", "zendesk/", "com/intercom/", "io/intercom/", "com/clevertap/",
+    "com/moengage/", "com/newrelic/", "com/datadog/", "io/opentelemetry/", "org/koin/", "coil/", "io/ktor/",
+    "com/tencent/", "com/alibaba/", "com/baidu/", "com/sun/", "sun/", "org/w3c/", "org/xml/", "junit/", "org/junit/"
+  ]
+}
